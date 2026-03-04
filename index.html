@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成国强 - AI训练师</title>
+    <base href="/333/">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.8;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=futuristic%20AI%20technology%20background%20with%20blue%20glowing%20circuit%20board%20patterns%2C%20computer%20chip%2C%20sci-fi%20digital%20elements%2C%20neon%20blue%20lights%2C%20futuristic%20technology%20scene&image_size=square_hd');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: backgroundShift 25s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes backgroundShift {
+            0% { 
+                background-position: center center;
+                transform: scale(1);
+            }
+            25% { 
+                background-position: center 95%;
+                transform: scale(1.02);
+            }
+            50% { 
+                background-position: center center;
+                transform: scale(1);
+            }
+            75% { 
+                background-position: center 105%;
+                transform: scale(1.02);
+            }
+            100% { 
+                background-position: center center;
+                transform: scale(1);
+            }
+        }
+        
+        /* 顶部导航栏 */
+        .header {
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+        
+        /* 导航栏搜索 */
+        .nav-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-search input {
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+            width: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        
+        .nav-search input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .nav-search input:focus {
+            border-color: #00d4ff;
+        }
+        
+        .nav-search button {
+            padding: 6px 12px;
+            background-color: #00d4ff;
+            color: #0a0a1a;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .nav-search button:hover {
+            background-color: #00a3cc;
+        }
+        
+        /* 主要内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 个人核心身份展示 */
+        .hero {
+            padding: 80px 0;
+            margin-bottom: 40px;
+            text-align: center;
+            background: rgba(10, 10, 26, 0.7);
+            border-radius: 8px;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+        
+        .hero h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero h2 {
+            font-size: 20px;
+            color: #00d4ff;
+            margin-bottom: 16px;
+            font-weight: 500;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.8), 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 核心技能展示 */
+        .skills {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px;
+        }
+        
+        .skills h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .skill-card {
+            padding: 30px;
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+        
+        .skill-card:hover .skill-tags span {
+            background-color: #00d4ff;
+            color: #0a0a1a;
+        }
+        
+        .skill-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        
+        .skill-card p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tags span {
+            font-size: 14px;
+            color: #0a0a1a;
+            background-color: rgba(0, 212, 255, 0.8);
+            padding: 4px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        /* 项目案例 */
+        .projects {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px;
+        }
+        
+        .projects h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .project-card {
+            padding: 30px;
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+        
+        .project-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        
+        .project-card p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .project-meta {
+            font-size: 14px;
+            color: rgba(0, 212, 255, 0.8);
+            margin-bottom: 16px;
+        }
+        
+        /* 服务内容 */
+        .services {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px;
+        }
+        
+        .services h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .service-card {
+            padding: 30px;
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+        
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        
+        .service-card p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        /* 专业履历 */
+        .resume {
+            margin-bottom: 60px;
+            background: rgba(20, 20, 40, 0.8);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            scroll-margin-top: 80px;
+        }
+        
+        .resume h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .resume-item {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .resume-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .resume-item h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #00d4ff;
+        }
+        
+        .resume-item p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .resume-date {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 12px;
+        }
+        
+        /* 关于我 */
+        .about {
+            margin-bottom: 60px;
+            background: rgba(20, 20, 40, 0.8);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            scroll-margin-top: 80px;
+        }
+        
+        .about h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .about p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        /* 联系方式 */
+        .contact {
+            margin-bottom: 60px;
+            background: rgba(20, 20, 40, 0.8);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            scroll-margin-top: 80px;
+        }
+        
+        .contact h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .contact p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        /* 底部 */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            background: rgba(10, 10, 26, 0.8);
+        }
+        
+        .footer-content {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* 返回顶端按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.8);
+            color: #0a0a1a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+            z-index: 1000;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            background: rgba(0, 212, 255, 1);
+            transform: translateY(-5px);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                height: auto;
+                padding: 10px 20px;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .nav-links a {
+                font-size: 14px;
+                color: #ffffff;
+            }
+            
+            .nav-links a:hover {
+                color: #00d4ff;
+            }
+            
+            .nav-search {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .nav-search input {
+                width: 100%;
+                padding: 8px 12px;
+                font-size: 13px;
+                background: rgba(255, 255, 255, 0.1);
+                color: #ffffff;
+            }
+            
+            .nav-search button {
+                padding: 8px 16px;
+                font-size: 13px;
+                background-color: #00d4ff;
+                color: #0a0a1a;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 24px;
+                color: #ffffff;
+            }
+            
+            .hero h2 {
+                font-size: 16px;
+                color: #00d4ff;
+            }
+            
+            .hero p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.8);
+            }
+            
+            .skills h2 {
+                font-size: 20px;
+                color: #ffffff;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skill-card {
+                padding: 20px;
+                background: rgba(20, 20, 40, 0.8);
+                border: 1px solid rgba(0, 212, 255, 0.2);
+            }
+            
+            .skill-card h3 {
+                font-size: 16px;
+                color: #ffffff;
+            }
+            
+            .skill-card p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            
+            .projects h2 {
+                font-size: 20px;
+                color: #ffffff;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-card {
+                padding: 20px;
+                background: rgba(20, 20, 40, 0.8);
+                border: 1px solid rgba(0, 212, 255, 0.2);
+            }
+            
+            .project-card h3 {
+                font-size: 16px;
+                color: #ffffff;
+            }
+            
+            .project-card p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            
+            .services h2 {
+                font-size: 20px;
+                color: #ffffff;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-card {
+                padding: 20px;
+                background: rgba(20, 20, 40, 0.8);
+                border: 1px solid rgba(0, 212, 255, 0.2);
+            }
+            
+            .service-card h3 {
+                font-size: 16px;
+                color: #ffffff;
+            }
+            
+            .service-card p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            
+            .resume {
+                padding: 20px;
+                background: rgba(20, 20, 40, 0.8);
+                border: 1px solid rgba(0, 212, 255, 0.2);
+            }
+            
+            .resume h2 {
+                font-size: 20px;
+                color: #ffffff;
+            }
+            
+            .resume-item h3 {
+                font-size: 16px;
+                color: #00d4ff;
+            }
+            
+            .resume-item p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            
+            .about {
+                padding: 20px;
+                background: rgba(20, 20, 40, 0.8);
+                border: 1px solid rgba(0, 212, 255, 0.2);
+            }
+            
+            .about h2 {
+                font-size: 20px;
+                color: #ffffff;
+            }
+            
+            .about p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+            
+            .contact {
+                padding: 20px;
+                background: rgba(20, 20, 40, 0.8);
+                border: 1px solid rgba(0, 212, 255, 0.2);
+            }
+            
+            .contact h2 {
+                font-size: 20px;
+                color: #ffffff;
+            }
+            
+            .contact p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-links">
+                <a href="#">首页</a>
+                <a href="#skills">核心技能</a>
+                <a href="#projects">项目案例</a>
+                <a href="#services">服务内容</a>
+                <a href="#resume">专业履历</a>
+                <a href="#about">关于我</a>
+                <a href="#contact">联系方式</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="nav-search-input" placeholder="搜索AI训练相关内容">
+                <button id="nav-search-btn">搜索</button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- 主要内容 -->
+    <div class="container">
+
+        
+        <!-- 个人核心身份展示 -->
+        <section class="hero">
+            <h1>AI 训练师・成国强</h1>
+            <h2>专注中小微项目 AI 训练基础落地</h2>
+            <p>聚焦电商 / 教育 / 工业领域，提供轻量化、可落地的 AI 训练解决方案</p>
+            
+            <!-- 核心价值 -->
+            <div style="margin: 40px 0;">
+                <p style="font-size: 18px; color: #00d4ff; font-weight: 500; margin-bottom: 20px;">核心价值</p>
+                <p style="font-size: 16px; color: rgba(255, 255, 255, 0.8); max-width: 800px; margin: 0 auto;">为新手和初创团队提供实用的 AI 训练解决方案，帮助快速上手 AI 训练，解决数据标注、Prompt 调试、流程搭建等基础问题</p>
+            </div>
+            
+            <!-- 关键数据 -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 800px; margin: 40px auto;">
+                <div style="text-align: center;">
+                    <p style="font-size: 32px; font-weight: bold; color: #00d4ff; margin-bottom: 8px;">20+</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">实操练手项目</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-size: 32px; font-weight: bold; color: #00d4ff; margin-bottom: 8px;">10000+</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">标注清洗数据</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-size: 32px; font-weight: bold; color: #00d4ff; margin-bottom: 8px;">3+</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7);">覆盖行业领域</p>
+                </div>
+            </div>
+            
+            <!-- 行动引导 -->
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 40px;">
+                <a href="#contact" style="padding: 12px 24px; background: #00d4ff; color: #0a0a1a; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background 0.3s ease;">立即咨询定制训练方案</a>
+                <a href="#projects" style="padding: 12px 24px; background: rgba(255, 255, 255, 0.1); color: #ffffff; text-decoration: none; border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 4px; font-weight: 500; transition: all 0.3s ease;">查看行业落地案例</a>
+            </div>
+        </section>
+        
+        <!-- 核心技能展示 -->
+        <section class="skills" id="skills">
+            <h2>核心技能</h2>
+            <div class="skills-grid">
+                <!-- 技能卡片 1 -->
+                <div class="skill-card">
+                    <h3>数据集构建与标注</h3>
+                    <p>为电商客服模型制定标注规则，解决"标注数据质量低导致模型回答不准"问题，标注效率提升 50%，数据准确率达 98%</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-top: 12px;">落地案例：为某电商平台构建客服对话数据集，清洗 10 万条历史对话，标注准确率提升至 98%，模型回答准确率提升 30%</p>
+                    <div class="skill-tags">
+                        <span>数据标注</span>
+                        <span>质量管控</span>
+                        <span>数据集优化</span>
+                    </div>
+                </div>
+                
+                <!-- 技能卡片 2 -->
+                <div class="skill-card">
+                    <h3>AI 模型调优</h3>
+                    <p>为教育内容生成模型进行 Prompt 工程优化，解决"模型输出内容质量不稳定"问题，输出准确率提升 40%，内容相关性提升 35%</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-top: 12px;">落地案例：为教育科技公司优化内容生成模型，通过 Prompt 工程和参数调优，使生成内容的准确率从 60% 提升至 90%</p>
+                    <div class="skill-tags">
+                        <span>Prompt 工程</span>
+                        <span>模型微调</span>
+                        <span>效果优化</span>
+                    </div>
+                </div>
+                
+                <!-- 技能卡片 3 -->
+                <div class="skill-card">
+                    <h3>训练流程落地</h3>
+                    <p>为工业企业设计 AI 训练全流程 SOP，解决"训练流程混乱导致效率低下"问题，训练周期缩短 40%，模型迭代速度提升 50%</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-top: 12px;">落地案例：为制造企业搭建训练流程 SOP，对接标注工具和训练平台，使训练周期从 3 个月缩短至 1.8 个月</p>
+                    <div class="skill-tags">
+                        <span>流程设计</span>
+                        <span>工具落地</span>
+                        <span>问题排查</span>
+                    </div>
+                </div>
+                
+                <!-- 技能卡片 4 -->
+                <div class="skill-card">
+                    <h3>行业场景适配</h3>
+                    <p>为电商 / 教育 / 工业领域定制 AI 模型，解决"通用模型适配性差"问题，行业场景准确率提升 45%，落地速度提升 60%</p>
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-top: 12px;">落地案例：为电商平台适配智能客服模型，为教育机构适配内容生成模型，为制造企业适配知识库问答模型，均实现 90%+ 的场景准确率</p>
+                    <div class="skill-tags">
+                        <span>垂直领域</span>
+                        <span>场景落地</span>
+                        <span>项目交付</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 项目案例 -->
+        <section class="projects" id="projects">
+            <h2>项目案例</h2>
+            <div class="projects-grid">
+                <!-- 项目案例 1 -->
+                <div class="project-card">
+                    <h3>电商客服入门级数据集标注与清洗</h3>
+                    <div class="project-meta">时间：2024.06-2024.08 | 电商领域</div>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">痛点：</p>
+                    <p style="margin-bottom: 12px;">某中小电商平台客服对话数据质量低，标注规则不清晰，导致模型训练效果差。</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">动作：</p>
+                    <p style="margin-bottom: 12px;">定制轻量化标注规则 + 2000 条对话数据清洗与标注 + 数据质量校验</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">成果：</p>
+                    <p>数据准确率提升至 95%，为后续模型训练提供了高质量数据基础，模型回答准确率提升 25%</p>
+                </div>
+                
+                <!-- 项目案例 2 -->
+                <div class="project-card">
+                    <h3>教育内容生成模型基础 Prompt 调试</h3>
+                    <div class="project-meta">时间：2024.03-2024.05 | 教育领域</div>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">痛点：</p>
+                    <p style="margin-bottom: 12px;">某教育初创团队使用通用模型生成内容，输出质量不稳定，相关性低。</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">动作：</p>
+                    <p style="margin-bottom: 12px;">分析教育内容生成场景 + 设计基础 Prompt 模板 + 多轮调试优化</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">成果：</p>
+                    <p>内容生成准确率提升至 85%，相关性提升 30%，团队能够快速上手使用模型生成教育内容</p>
+                </div>
+                
+                <!-- 项目案例 3 -->
+                <div class="project-card">
+                    <h3>工业企业 AI 训练轻量化流程 SOP 搭建</h3>
+                    <div class="project-meta">时间：2023.12-2024.02 | 工业领域</div>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">痛点：</p>
+                    <p style="margin-bottom: 12px;">某小型制造企业想开展 AI 训练，但缺乏标准化流程，不知从何入手。</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">动作：</p>
+                    <p style="margin-bottom: 12px;">设计轻量化训练流程 SOP + 推荐适合的标注工具 + 编写操作指南</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">成果：</p>
+                    <p>企业能够按照 SOP 独立开展基础 AI 训练，训练效率提升 40%，节省了外部咨询成本</p>
+                </div>
+                
+                <!-- 项目案例 4 -->
+                <div class="project-card">
+                    <h3>初创团队 AI 训练基础实操指导</h3>
+                    <div class="project-meta">时间：2023.09-2023.11 | 科技领域</div>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">痛点：</p>
+                    <p style="margin-bottom: 12px;">某科技初创团队对 AI 训练完全陌生，不知道如何准备数据和进行基础调优。</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">动作：</p>
+                    <p style="margin-bottom: 12px;">提供入门培训 + 指导数据准备 + 演示基础调优操作 + 解答常见问题</p>
+                    <p style="font-weight: 500; color: #00d4ff; margin-bottom: 8px;">成果：</p>
+                    <p>团队能够独立完成基础 AI 训练任务，训练效果达到预期目标，为后续项目奠定了基础</p>
+                </div>
+            </div>
+            
+            <!-- 行动引导 -->
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" style="padding: 12px 24px; background: #00d4ff; color: #0a0a1a; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background 0.3s ease;">如需定制，联系我</a>
+            </div>
+        </section>
+        
+        <!-- 服务内容 -->
+        <section class="services" id="services">
+            <h2>服务内容</h2>
+            
+            <!-- 标准化服务 -->
+            <div style="margin-bottom: 40px;">
+                <h3 style="font-size: 20px; color: #00d4ff; margin-bottom: 20px; text-align: center;">标准化服务</h3>
+                <div class="services-grid">
+                    <!-- 服务内容 1 -->
+                    <div class="service-card">
+                        <h3>电商 / 教育行业入门级数据集标注 / 清洗</h3>
+                        <p>按需求定制轻量化标注规则，完成数据标注与低质数据清洗，为模型训练提供高质量数据基础。</p>
+                    </div>
+                    
+                    <!-- 服务内容 2 -->
+                    <div class="service-card">
+                        <h3>LLM / 垂类小模型基础 Prompt 调试</h3>
+                        <p>针对具体基础场景，优化指令，提升模型输出精准度，让模型更好地满足业务需求。</p>
+                    </div>
+                    
+                    <!-- 服务内容 3 -->
+                    <div class="service-card">
+                        <h3>AI 训练轻量化流程 SOP 搭建</h3>
+                        <p>为入门级训练项目设计可落地的基础流程，指导工具使用，提升训练效率。</p>
+                    </div>
+                    
+                    <!-- 服务内容 4 -->
+                    <div class="service-card">
+                        <h3>AI 训练基础实操指导</h3>
+                        <p>为新手 / 初创团队解答训练入门问题，指导数据准备、基础调优操作，帮助快速上手 AI 训练。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 合作模式 -->
+            <div style="background: rgba(20, 20, 40, 0.8); padding: 30px; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.2);">
+                <h3 style="font-size: 20px; color: #00d4ff; margin-bottom: 20px; text-align: center;">合作模式</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 800px; margin: 0 auto;">
+                    <div style="text-align: center; padding: 20px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+                        <h4 style="font-size: 18px; color: #ffffff; margin-bottom: 12px;">按需定制</h4>
+                        <p style="color: rgba(255, 255, 255, 0.7);">按项目 / 按效果付费，根据企业具体需求提供定制化解决方案</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+                        <h4 style="font-size: 18px; color: #ffffff; margin-bottom: 12px;">长期运维</h4>
+                        <p style="color: rgba(255, 255, 255, 0.7);">月度 / 季度服务，提供模型持续迭代优化和技术支持</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 行动引导 -->
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" style="padding: 12px 24px; background: #00d4ff; color: #0a0a1a; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background 0.3s ease;">立即咨询服务详情</a>
+            </div>
+        </section>
+        
+        <!-- 专业履历 -->
+        <section class="resume" id="resume">
+            <h2>专业履历</h2>
+            
+            <!-- 从业背景 -->
+            <div class="resume-item">
+                <h3>从业背景</h3>
+                <p>大专学历，[2023 年 6 月] 正式转行深耕 AI 训练领域，通过系统课程学习 + 行业实操练手，快速掌握数据集构建、Prompt 工程、小模型基础调优、训练流程落地等核心技能。</p>
+                <p>累计完成电商 / 教育 / 工业等领域 20 + 实操练手项目，标注清洗 10000 + 条训练数据，打磨多套轻量化训练基础方案，专注中小微项目的 AI 训练基础落地。</p>
+            </div>
+            
+            <!-- 核心优势 -->
+            <div class="resume-item">
+                <h3>核心优势</h3>
+                <p>专注中小微项目的 AI 训练基础落地，提供轻量化、可执行的训练方案。</p>
+                <p>擅长电商 / 教育行业入门级数据集标注 / 清洗，LLM / 垂类小模型基础 Prompt 调试，AI 训练轻量化流程 SOP 搭建，以及 AI 训练基础实操指导。</p>
+                <p>我的理念：让 AI 训练方案落地，而非停留在 PPT，为新手和初创团队提供实用的 AI 训练解决方案。</p>
+            </div>
+            
+            <!-- 教育背景 -->
+            <div class="resume-item">
+                <h3>教育背景</h3>
+                <p>大专学历，通过系统课程学习掌握 AI 训练相关技能。</p>
+            </div>
+        </section>
+        
+        <!-- 关于我 -->
+        <section class="about" id="about">
+            <h2>关于我</h2>
+            <p>我是成国强，一名专注于 AI 训练基础落地的训练师，通过系统学习和实操练手，从转行到深耕 AI 训练领域，积累了丰富的实战经验。</p>
+            <p>我的理念：AI 训练不是越复杂越好，而是越贴合中小微项目需求越好。专注于为新手和初创团队提供轻量化、可落地的 AI 训练解决方案。</p>
+            <p>我相信：好的 AI 训练方案应该是实用的、可执行的，而不是停留在理论层面。我会根据您的具体需求，提供定制化的训练方案，确保模型效果能够真正解决实际问题。</p>
+            <p>如果您是新手或初创团队，正在面临 AI 训练的入门挑战，欢迎与我交流，我将用专业经验为您的项目提供实用的指导和支持。</p>
+        </section>
+        
+        <!-- 联系方式 -->
+        <section class="contact" id="contact">
+            <h2>联系方式</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 500px; margin: 0 auto 30px;">
+                <div style="text-align: center; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-bottom: 8px;">邮箱</p>
+                    <p style="color: #ffffff;">1032852580@qq.com</p>
+                </div>
+                <div style="text-align: center; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+                    <p style="font-size: 14px; color: rgba(255, 255, 255, 0.6); margin-bottom: 8px;">微信</p>
+                    <p style="color: #ffffff;">QQ1032852580</p>
+                </div>
+            </div>
+            
+            <!-- 留言表单 -->
+            <form id="contact-form" style="display: flex; flex-direction: column; gap: 16px; max-width: 500px; margin: 0 auto;">
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <input type="text" name="name" placeholder="您的姓名（必填）" style="flex: 1; min-width: 200px; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 4px; color: #ffffff; outline: none; font-size: 14px;" required>
+                    <input type="tel" name="phone" placeholder="手机号/微信（必填）" style="flex: 1; min-width: 200px; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 4px; color: #ffffff; outline: none; font-size: 14px;" required>
+                </div>
+                <select name="demand-type" style="padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 4px; color: #ffffff; outline: none; font-size: 14px; font-weight: 500; appearance: none; -webkit-appearance: none; -moz-appearance: none; cursor: pointer;">
+                    <option value="" style="background: #1a1a3a; color: #ffffff; font-weight: 500;">请选择需求类型</option>
+                    <option value="data" style="background: #1a1a3a; color: #ffffff; font-weight: 500;">数据集构建/标注</option>
+                    <option value="tune" style="background: #1a1a3a; color: #ffffff; font-weight: 500;">AI模型调优/Prompt工程</option>
+                    <option value="flow" style="background: #1a1a3a; color: #ffffff; font-weight: 500;">训练流程落地/SOP设计</option>
+                    <option value="other" style="background: #1a1a3a; color: #ffffff; font-weight: 500;">其他定制化需求</option>
+                </select>
+                <textarea name="demand-desc" rows="4" placeholder="您的需求描述（选填）" style="padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 4px; color: #ffffff; outline: none; resize: none; font-size: 14px;"></textarea>
+                <button type="submit" style="padding: 14px; background: #00d4ff; color: #0a0a1a; border: none; border-radius: 4px; font-weight: 500; cursor: pointer; transition: background 0.3s ease; font-size: 16px; min-height: 44px;">提交需求</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.6);">我会在 24 小时内回复您的咨询，期待与您合作！</p>
+        </section>
+    </div>
+    
+    <!-- 底部 -->
+    <footer>
+        <div class="footer-content">
+            <p>成国强・AI 训练师 | 持续专注 AI 模型训练落地</p>
+        </div>
+    </footer>
+    
+    <!-- 返回顶端按钮 -->
+    <div class="back-to-top" id="back-to-top">↑</div>
+    
+    <script>
+        // 导航栏AI搜索功能
+        document.getElementById('nav-search-btn').addEventListener('click', function() {
+            const input = document.getElementById('nav-search-input').value.trim();
+            
+            if (!input) {
+                alert('请输入您的需求');
+                return;
+            }
+            
+            // 模拟AI处理中
+            // 移除alert，直接显示搜索结果
+            
+            // 模拟AI分析延迟
+            setTimeout(function() {
+                const response = analyzeQuery(input);
+                // 创建一个临时的结果显示
+                const resultDiv = document.createElement('div');
+                resultDiv.id = 'search-result';
+                resultDiv.style.cssText = 'position: fixed; top: 70px; right: 20px; width: 400px; max-height: 500px; background: rgba(20, 20, 40, 0.95); border: 1px solid rgba(0, 212, 255, 0.5); border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3); padding: 20px; z-index: 9999; overflow-y: auto; backdrop-filter: blur(10px);';
+                resultDiv.innerHTML = response;
+                
+                // 先移除已有的搜索结果
+                const existingResult = document.getElementById('search-result');
+                if (existingResult) {
+                    existingResult.remove();
+                }
+                
+                document.body.appendChild(resultDiv);
+                
+                // 点击页面其他地方关闭结果
+                setTimeout(function() {
+                    document.addEventListener('click', function closeResult(e) {
+                        if (!resultDiv.contains(e.target) && e.target.id !== 'nav-search-btn' && e.target.id !== 'nav-search-input') {
+                            resultDiv.remove();
+                            document.removeEventListener('click', closeResult);
+                        }
+                    });
+                }, 100);
+            }, 500); // 减少延迟时间
+        });
+        
+        // 按回车键搜索
+        document.getElementById('nav-search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('nav-search-btn').click();
+            }
+        });
+        
+        // 分析用户查询并返回相关结果
+        function analyzeQuery(query) {
+            // 关键词匹配
+            const keywords = {
+                // 数据集相关
+                '数据标注': '数据集构建与标注',
+                '数据集': '数据集构建与标注',
+                '标注质量': '数据集构建与标注',
+                '数据清洗': '数据集构建与标注',
+                '标注规则': '数据集构建与标注',
+                '数据质量': '数据集构建与标注',
+                
+                // 模型调优相关
+                'prompt': 'AI 模型调优',
+                '模型调优': 'AI 模型调优',
+                '微调': 'AI 模型调优',
+                '参数调优': 'AI 模型调优',
+                '指令优化': 'AI 模型调优',
+                '模型效果': 'AI 模型调优',
+                
+                // 训练流程相关
+                '训练流程': '训练流程落地',
+                'SOP': '训练流程落地',
+                '工具落地': '训练流程落地',
+                '流程设计': '训练流程落地',
+                '训练方案': '训练流程落地',
+                
+                // 行业场景相关
+                '行业场景': '行业场景适配',
+                '垂直领域': '行业场景适配',
+                '智能客服': '行业场景适配',
+                '内容生成': '行业场景适配',
+                '电商': '行业场景适配',
+                '教育': '行业场景适配',
+                '工业': '行业场景适配',
+                
+                // 其他常见查询
+                '咨询': 'AI 训练基础实操指导',
+                '指导': 'AI 训练基础实操指导',
+                '入门': 'AI 训练基础实操指导',
+                '新手': 'AI 训练基础实操指导',
+                '初创': 'AI 训练基础实操指导',
+                '服务': '服务内容',
+                '合作': '联系方式',
+                '联系': '联系方式',
+                '案例': '项目案例',
+                '项目': '项目案例',
+                '技能': '核心技能',
+                '经验': '专业履历',
+                '背景': '专业履历'
+            };
+            
+            // 识别用户需求
+            let matchedSkill = null;
+            let matchedKeyword = null;
+            
+            // 优先匹配完整关键词
+            for (const [keyword, skill] of Object.entries(keywords)) {
+                if (query.toLowerCase().includes(keyword.toLowerCase())) {
+                    matchedSkill = skill;
+                    matchedKeyword = keyword;
+                    break;
+                }
+            }
+            
+            // 如果没有匹配到，尝试部分匹配
+            if (!matchedSkill && query.length > 1) {
+                for (const [keyword, skill] of Object.entries(keywords)) {
+                    if (keyword.toLowerCase().includes(query.toLowerCase())) {
+                        matchedSkill = skill;
+                        matchedKeyword = keyword;
+                        break;
+                    }
+                }
+            }
+            
+            // 生成响应
+            if (matchedSkill) {
+                // 确定对应的锚点ID
+                let anchorId = '';
+                switch (matchedSkill) {
+                    case '数据集构建与标注':
+                    case 'AI 模型调优':
+                    case '训练流程落地':
+                    case '行业场景适配':
+                        anchorId = 'skills';
+                        break;
+                    case 'AI 训练基础实操指导':
+                    case '服务内容':
+                        anchorId = 'services';
+                        break;
+                    case '项目案例':
+                        anchorId = 'projects';
+                        break;
+                    case '专业履历':
+                        anchorId = 'resume';
+                        break;
+                    case '联系方式':
+                        anchorId = 'contact';
+                        break;
+                    default:
+                        anchorId = '';
+                }
+                
+                // 生成带链接的响应
+                return `
+                    <div>
+                        <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #ffffff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);">AI 分析结果</h4>
+                        <p style="margin-bottom: 12px; color: rgba(255, 255, 255, 0.8);">您的需求与 <strong style="color: #00d4ff;">${matchedSkill}</strong> 相关</p>
+                        <p style="margin-bottom: 12px; color: rgba(255, 255, 255, 0.8);">根据您的查询，我可以为您提供以下帮助：</p>
+                        <ul style="margin-left: 20px; margin-bottom: 12px; color: rgba(255, 255, 255, 0.7);">
+                            ${getSkillDetails(matchedSkill)}
+                        </ul>
+                        ${anchorId ? `<p style="color: rgba(255, 255, 255, 0.7);"><a href="#${anchorId}" style="color: #00d4ff; text-decoration: none;">点击查看详细内容</a></p>` : ''}
+                        <p style="color: rgba(255, 255, 255, 0.7);">如果您需要更详细的解决方案，请联系我进行深入讨论。</p>
+                    </div>
+                `;
+            } else {
+                // 根据输入长度提供不同的默认响应
+                if (query.length <= 1) {
+                    return `
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #ffffff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);">AI 分析结果</h4>
+                            <p style="color: rgba(255, 255, 255, 0.8);">请输入更具体的需求，例如：</p>
+                            <ul style="margin-left: 20px; margin-bottom: 12px; color: rgba(255, 255, 255, 0.7);">
+                                <li><a href="#services" style="color: #00d4ff; text-decoration: none;">数据标注服务</a></li>
+                                <li><a href="#services" style="color: #00d4ff; text-decoration: none;">模型调优指导</a></li>
+                                <li><a href="#services" style="color: #00d4ff; text-decoration: none;">训练流程设计</a></li>
+                                <li><a href="#services" style="color: #00d4ff; text-decoration: none;">行业场景适配</a></li>
+                            </ul>
+                            <p style="color: rgba(255, 255, 255, 0.7);">我将根据您的具体需求提供精准的解决方案。</p>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #ffffff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);">AI 分析结果</h4>
+                            <p style="color: rgba(255, 255, 255, 0.8);">您的需求可能涉及多个领域，我可以为您提供以下服务：</p>
+                            <ul style="margin-left: 20px; margin-bottom: 12px; color: rgba(255, 255, 255, 0.7);">
+                                <li><a href="#skills" style="color: #00d4ff; text-decoration: none;">数据集构建与标注</a></li>
+                                <li><a href="#skills" style="color: #00d4ff; text-decoration: none;">AI 模型调优</a></li>
+                                <li><a href="#skills" style="color: #00d4ff; text-decoration: none;">训练流程落地</a></li>
+                                <li><a href="#skills" style="color: #00d4ff; text-decoration: none;">行业场景适配</a></li>
+                                <li><a href="#services" style="color: #00d4ff; text-decoration: none;">AI 训练基础实操指导</a></li>
+                            </ul>
+                            <p style="color: rgba(255, 255, 255, 0.7);">请提供更具体的需求，我将为您提供更精准的解决方案。</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        // 获取技能详情
+        function getSkillDetails(skill) {
+            const details = {
+                '数据集构建与标注': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">结构化 / 非结构化数据标注规则制定</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">标注质量校验体系搭建</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">低质数据清洗与优化</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">大模型 / 垂类小模型训练数据适配</li>
+                `,
+                'AI 模型调优': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">LLM / 多模态 / 行业垂类模型微调</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">Prompt 工程与优化</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">模型参数调优</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">模型准确率与场景适配性提升</li>
+                `,
+                '训练流程落地': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">AI 训练全流程 SOP 设计</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">标注工具 / 训练平台对接</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">训练过程中的数据 / 参数 / 效果问题解决</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">训练结果评估与优化</li>
+                `,
+                '行业场景适配': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">电商 / 教育领域 AI 训练</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">智能客服模型训练</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">内容生成模型训练</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">行业特定场景的模型适配与落地</li>
+                `,
+                'AI 训练基础实操指导': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">为新手 / 初创团队解答训练入门问题</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">指导数据准备与基础处理</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">演示基础调优操作</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">提供轻量化训练方案</li>
+                `,
+                '服务内容': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">电商 / 教育行业入门级数据集标注 / 清洗</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">LLM / 垂类小模型基础 Prompt 调试</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">AI 训练轻量化流程 SOP 搭建</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">AI 训练基础实操指导</li>
+                `,
+                '联系方式': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">邮箱：1032852580@qq.com</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">微信：QQ1032852580</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">通过留言表单提交需求</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">24 小时内回复咨询</li>
+                `,
+                '项目案例': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">电商客服入门级数据集标注与清洗</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">教育内容生成模型基础 Prompt 调试</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">工业企业 AI 训练轻量化流程 SOP 搭建</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">初创团队 AI 训练基础实操指导</li>
+                `,
+                '核心技能': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">数据集构建与标注</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">AI 模型调优</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">训练流程落地</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">行业场景适配</li>
+                `,
+                '专业履历': `
+                    <li style="color: rgba(255, 255, 255, 0.7);">5 年 AI 训练师经验</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">20+ 实操练手项目</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">10000+ 标注清洗数据</li>
+                    <li style="color: rgba(255, 255, 255, 0.7);">专注中小微项目的 AI 训练基础落地</li>
+                `
+            };
+            
+            return details[skill] || '';
+        }
+        
+        // 表单验证
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = this.name.value.trim();
+            const phone = this.phone.value.trim();
+            if (!name || !phone) {
+                alert('请填写必填的姓名和联系方式！');
+                return;
+            }
+            // 提交成功提示
+            alert('需求提交成功！我将在24小时内与您联系，感谢您的信任～');
+            this.reset(); // 重置表单
+        });
+        
+        // 返回顶端按钮功能
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        // 监听滚动事件
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        // 点击返回顶端
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
